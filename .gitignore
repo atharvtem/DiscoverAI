@@ -1,5 +1,11 @@
 KICKOFF_PROMPT.md
 .venv/
+venv/
+
+# Generated files
+output/
+build/
+*.egg-info/
 
 # Python & Pytest caches
 __pycache__/

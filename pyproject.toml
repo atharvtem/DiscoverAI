@@ -1,13 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "discoverai"
 version = "0.1.0"
-description = "Add your description here"
+description = "Prepare hiring follow-up drafts from a Discovered export"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
-[dependency-groups]
-dev = [
-    "ipykernel>=7.4.0",
-    "pytest>=9.2.0",
-]
+[project.optional-dependencies]
+dev = ["pytest>=9.2.0"]
+
+[project.scripts]
+stuck-candidates = "stuck_candidates.__main__:main"
+
+[tool.setuptools]
+packages = ["stuck_candidates"]
