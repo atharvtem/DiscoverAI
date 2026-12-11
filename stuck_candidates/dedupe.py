@@ -3,7 +3,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 from .config import match_key
-from .normalize import Issue, NormalizedRecord
+from .issues import Issue
+from .normalize import NormalizedRecord
 
 
 @dataclass
@@ -66,8 +67,7 @@ def deduplicate(records: list[NormalizedRecord], config: dict) -> list[Applicati
         copies = defaultdict(list)
         for row in group:
             source = row.source
-            signature = (frozenset(source.values.items()), frozenset(source.extras.items()), source.cell_count)
-            copies[signature].append(row)
+            copies[source.cell_signature()].append(row)
         versions = []
         for identical in copies.values():
             versions.append(identical[0])

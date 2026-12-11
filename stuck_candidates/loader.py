@@ -2,30 +2,48 @@
 import codecs
 import csv
 import io
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import MappingProxyType
 
 from .config import match_key
+from .issues import Issue
 
 
 class ExportError(ValueError):
     """A problem that prevents reliable reading of the export."""
 
 
-@dataclass
+@dataclass(frozen=True)
 class RawRecord:
     line: int
-    values: dict[str, str]
-    extras: dict[str, str]
+    values: Mapping[str, str]
+    extras: Mapping[str, str]
     cell_count: int | None = None
+
+    def __post_init__(self):
+        # Own the backing dictionaries so callers cannot edit the captured CSV cells.
+        object.__setattr__(self, "values", MappingProxyType(dict(self.values)))
+        object.__setattr__(self, "extras", MappingProxyType(dict(self.extras)))
+
+    def cell_signature(self):
+        return frozenset(self.values.items()), frozenset(self.extras.items()), self.cell_count
 
 
 @dataclass
 class Export:
     encoding: str
     records: list[RawRecord] = field(default_factory=list)
-    warnings: list[str] = field(default_factory=list)
-    notes: list[str] = field(default_factory=list)
+    issues: list[Issue] = field(default_factory=list)
+
+    @property
+    def warnings(self):
+        return [issue.message for issue in self.issues if issue.severity == "warning"]
+
+    @property
+    def notes(self):
+        return [issue.message for issue in self.issues if issue.severity == "info"]
 
 
 def decode_file(path):
@@ -56,16 +74,16 @@ def match_columns(headers, config, result):
         seen.add(key)
         fields.append(field)
         if field is None:
-            result.notes.append(f'Ignored column: "{header}". Its values were kept for reference.')
+            result.issues.append(Issue(1, "extra_column", f'Ignored column: "{header}". Its values were kept for reference.', "info"))
         elif header != aliases[field][0]:
-            result.notes.append(f'Used "{header}" as the "{aliases[field][0]}" column.')
+            result.issues.append(Issue(1, "column_alias", f'Used "{header}" as the "{aliases[field][0]}" column.', "info"))
     missing = [aliases[name][0] for name in config["required_columns"] if name not in fields]
     if missing:
         raise ExportError(f'Couldn’t find required columns: {", ".join(sorted(missing))}. '
                           f'Columns found: {", ".join(headers)}. Check the report you exported.')
     if "hiring_manager" not in fields:
-        result.warnings.append("The Hiring Manager column is missing. All follow-ups will go "
-                               "to the office manager’s Unassigned list.")
+        result.issues.append(Issue(1, "missing_manager_column", "The Hiring Manager column is missing. All follow-ups will go "
+                               "to the office manager’s Unassigned list."))
     return fields
 
 
@@ -73,7 +91,7 @@ def load_csv(path, config):
     text, encoding = decode_file(path)
     result = Export(encoding)
     if encoding == "cp1252":
-        result.notes.append("This export was read using Windows-1252 text encoding.")
+        result.issues.append(Issue(None, "encoding_fallback", "This export was read using Windows-1252 text encoding.", "info"))
     reader = csv.reader(io.StringIO(text, newline=""), strict=True)
     try:
         headers = next(reader, None)
@@ -89,7 +107,7 @@ def load_csv(path, config):
                     raise ExportError(f'Line {line} has more entries than column headings. '
                                       'Check the commas on this line and export again.')
                 if len(cells) < len(headers):
-                    result.warnings.append(f'Line {line} ends early. Missing entries were left blank.')
+                    result.issues.append(Issue(line, "short_row", f'Line {line} ends early. Missing entries were left blank.'))
                     cells.extend([""] * (len(headers) - len(cells)))
                 values = dict.fromkeys(config["column_aliases"], "")
                 extras = {}
@@ -103,5 +121,5 @@ def load_csv(path, config):
         raise ExportError(f'Couldn’t read the entry near line {reader.line_num}. '
                           'Check the quotation marks and export the report again.') from exc
     if not result.records:
-        result.notes.append("No candidates found.")
+        result.issues.append(Issue(None, "empty_export", "No candidates found.", "info"))
     return result

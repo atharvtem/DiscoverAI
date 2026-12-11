@@ -5,14 +5,8 @@ import re
 from typing import Literal
 
 from .config import match_key
+from .issues import Issue
 from .loader import RawRecord
-
-
-@dataclass(frozen=True)
-class Issue:
-    line: int
-    code: str
-    message: str
 
 
 @dataclass(frozen=True)

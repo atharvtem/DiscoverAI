@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from stuck_candidates.config import load_config
-from stuck_candidates.loader import ExportError, load_csv
+from stuck_candidates.loader import ExportError, RawRecord, load_csv
 
 
 HEADER = "Candidate Name,Email,Job Title,Status,Status Date,Hiring Manager"
@@ -86,3 +86,13 @@ def test_unreadable_text(read_export):
 def test_missing_file(tmp_path):
     with pytest.raises(ExportError, match="Check its location"):
         load_csv(tmp_path / "absent.csv", load_config())
+
+
+def test_source_owns_its_original_cells():
+    values = {"candidate_name": "Lee"}
+    extras = {"Source": "Referral"}
+    record = RawRecord(2, values, extras)
+    values.clear()
+    extras.clear()
+    assert record.values == {"candidate_name": "Lee"}
+    assert record.extras == {"Source": "Referral"}
