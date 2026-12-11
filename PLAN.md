@@ -75,7 +75,7 @@ Every phase lists:
 **Tasks**
 - `config.py`: load and validate `config.toml` using `tomllib`. Report bad config with a plain-English message.
 - `loader.py`:
-  - Read the file with encoding fallback: UTF-8 with BOM → UTF-8 → cp1252. Record which encoding was used.
+  - Read the file with encoding fallback: UTF-8 with BOM → UTF-8 → cp1252. Record which encoding was used and include an informational note when cp1252 fallback is used.
   - Match headers to canonical fields using the config aliases (case- and whitespace-insensitive), regardless of column order.
   - Keep unknown extra columns and report them as an info note ("Ignored column: 'Source'"), not an error.
   - Missing required column → a clear error that lists the columns found.
@@ -100,7 +100,7 @@ Every phase lists:
   - **Date parsing:** support at least ISO (`2026-11-10`), `12 Nov 2026`, and slash formats. For slash dates, determine day/month order **per file** from unambiguous values (a part above 12). If the file gives no evidence, use the configured default and flag each ambiguous date.
   - A missing or unparseable date is flagged with the reason; the row is kept.
   - Every issue gets a code, a plain-English message and the row number.
-- Tests: each date format, file-level order detection (both directions plus the no-evidence case), blanks, garbage dates, unknown statuses, odd capitalization and whitespace.
+- Tests: each date format, file-level order detection (both directions plus the no-evidence case), blanks, garbage dates, unknown statuses, odd capitalization and whitespace. Include a file with evidence for both slash-date orders (such as 13/02/2026 and 02/14/2026). Verify that a date with two possible meanings (such as 03/04/2026) is flagged for manual review and left unresolved.
 
 **Done when:** tests pass; running on the sample lists every issue found, with counts.
 **Not in this phase:** dedupe, rules.

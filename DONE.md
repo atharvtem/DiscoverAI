@@ -67,7 +67,7 @@ Rows read = Exact duplicates removed
 
 - [ ] The office manager can follow the README on a fresh machine in under ten minutes and run the Monday workflow with one command. Verify editable, sendable drafts in the customer's Windows Outlook setup before claiming compatibility.
 - [ ] Normal, messy, empty, and 15,000-row exports are exercised. Encoding, column, date, identity and status issues have understandable outcomes. Fatal errors give a next step and a nonzero exit.
-- [ ] Each run balances input rows against merged duplicates, stuck, not stuck, excluded and needs review. An imbalance stops the run. The summary explains every merge, reinterpretation and unresolved row.
+- [ ] Each run balances input rows against exact duplicate rows removed, additional conflicting source rows, and the four application counts (stuck, not stuck, excluded, and needing review). An imbalance stops the run. The summary explains every merge, reinterpretation and unresolved row.
 - [ ] Each draft identifies the candidate, job, status, elapsed days, reason, next action and available contact details. The printable summary includes all managers and data issues. Earlier runs are preserved and the same inputs, configuration and as-of date produce identical file contents.
 - [ ] Rule tests cover each threshold and its boundaries, both day modes, exceptions and final statuses. Evidence includes normal and messy runs, timing, draft and summary examples, and fresh-machine results. The FDE reviews the customer instructions, session logs and reuse note.
 

@@ -18,3 +18,4 @@
 | 2026-12-11 | Missing manager column | Continue processing and route affected follow-ups to Unassigned. Missing routing information should not prevent useful candidate follow-up. | Confirm whether exports without manager information are common. |
 | 2026-12-11 | Reconciliation terminology | Count exact duplicates separately from additional conflicting source rows. Grouping does not mean resolving a conflict. | None. |
 | 2026-12-11 | Manual-review visibility | Include an actionable review section in the summary so uncertain applications are not overlooked. | Confirm who should resolve these records. |
+| 2026-12-11 | Uneven export rows | Keep short rows, including empty records beneath the header. Fill missing trailing entries with blanks and warn with the source line. Stop on more entries than headings, ambiguous headings, or broken quotation marks because guessing could assign data to the wrong field. | Do real exports contain any of these irregularities? |
