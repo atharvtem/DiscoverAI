@@ -1,0 +1,13 @@
+KICKOFF_PROMPT.md
+.venv/
+
+# Python & Pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# macOS system files
+.DS_Store
