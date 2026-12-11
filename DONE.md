@@ -74,11 +74,20 @@ Rows read = Exact duplicates removed
 ## Open customer questions
 
 1. Which export includes every open application, even without recent activity? Can it include the filter window and generation time?
+   **Working assumption or limitation.** Coverage is limited to the rows supplied. The sample has no filter window or generation time. The office manager must check the export settings to establish coverage.
 2. Who owns unassigned Electrician applicants? What recipient addresses should we use?
+   **Working assumption or limitation.** The office manager receives Unassigned follow-ups until an owner is identified. The configured example.com recipients must be replaced before sending.
 3. What event sets Status Date, how can a missing date be checked, and is one regional date order guaranteed per file?
+   **Working assumption or limitation.** Use Status Date as the start of the recorded stage. Check missing dates in Discovered. Apply the file-order, fallback, and manual-review conventions above when interpreting slash dates.
 4. Can Discovered export an application ID? Can someone apply to the same job twice, and how do we distinguish that from a correction or restart?
+   **Working assumption or limitation.** The sample has no application ID. Use the identity and review rules above. Repeated applications to the same job cannot always be distinguished from changes to one application.
 5. Where are calls logged? Does a call change status, and can its date or history be exported?
+   **Working assumption or limitation.** Use Assessment Completed as a prompt to check contact history. The export cannot establish when a call occurred or whether calling changes status.
 6. What triggers Interview Requested and Interview Scheduled? Where can the manager check invitation delivery and booking?
+   **Working assumption or limitation.** Use Interview Requested as a prompt to check the booking. Invitation delivery, appointment details, and the events that update these statuses are outside the sample.
 7. Does a score belong to the person, application or attempt? Can it carry across jobs or appear before or after a status change?
+   **Working assumption or limitation.** Display the score for reference. Its ownership, timing, and carryover between applications are unknown and have no effect on follow-up.
 8. Who resolves a return to New candidate after an interview or offer, and which record should they consult?
+   **Working assumption or limitation.** The office manager sees these cases in manual review and can consult the original rows and Discovered history with the hiring manager. The person authorized to resolve them remains unknown.
 9. Are the proposed thresholds, calendar-day counting, final status and activity-age warning appropriate? Which other statuses or header names appear in real exports?
+   **Working assumption or limitation.** Use the thresholds in the table, calendar days by default, Rejected as final, and a warning after 14 days without newer recorded activity. Use configured header aliases and flag unknown statuses. Additional export variations remain unknown.

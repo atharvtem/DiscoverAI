@@ -225,6 +225,7 @@ Every phase lists:
   4. What the summary means, including the data-quality section
   5. Changing settings (thresholds, manager emails) in `config.toml`, with examples
   6. Troubleshooting: the 5 most likely error messages and what to do about each
+  - Keep .eml drafts as the primary workflow. If a draft fails to open or repeatedly opens, use summary.html: find the manager, copy only that manager’s follow-up table into a new email, enter the verified recipient, review, and send. Describe client compatibility only for workflows actually verified.
   - A short developer section at the bottom (tests, layout).
 - **Fresh-clone test:** clone the repo into a temporary folder, follow the README *word for word*, time it, and report every step that was unclear or failed. Fix the README.
 

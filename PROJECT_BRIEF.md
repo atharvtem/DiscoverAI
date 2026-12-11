@@ -22,7 +22,7 @@ A command-line tool that:
 5. **Reports data problems** in plain English, so nothing is silently dropped.
 
 ## Output decision (current)
-- **One `.eml` email draft per hiring manager.** The office manager already sends these lists by email, so the tool produces exactly what she sends; `.eml` files open in Outlook or Apple Mail ready to review and send.
+- **One `.eml` email draft per hiring manager.** The office manager already sends these lists by email, so the tool produces exactly a draft for her to review and send. Opening, editing, and sending in the customer’s email client still require verification.
 - **One `summary.html`**: an at-a-glance overview of all managers plus the data-quality report, viewable in any browser.
 - Candidates with **no hiring manager** go to an "Unassigned" list addressed to the office manager. They are never dropped.
 - Manager email addresses come from `config.toml`. If one is missing, the draft is still produced with a blank "To" line and a warning.

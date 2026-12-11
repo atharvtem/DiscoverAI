@@ -1,0 +1,36 @@
+X-Unsent: 1
+To: dana.wu@example.com
+Subject: Stuck candidates for Dana Wu =?utf-8?b?4oCU?= week of 2026-11-30
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_discovered_followups"
+
+--=_discovered_followups
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Dana Wu, please check the following applications.
+
+Candidate: O'Brien <test>
+Contact: lee@example.com
+Job: Plumber
+Status: Assessment Completed
+Calendar days in status: 3
+Why: Listed as assessment completed.
+Next action: Check the contact history and call if follow-up is due.
+Assessment score: 85
+
+--=_discovered_followups
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Hi Dana Wu, please check the following applications.</p><table><thead><tr>=
+<th scope=3D"col">Candidate</th><th scope=3D"col">Contact</th><th scope=3D"co=
+l">Job</th><th scope=3D"col">Status</th><th scope=3D"col">Calendar days in st=
+atus</th><th scope=3D"col">Why</th><th scope=3D"col">Next action</th><th scop=
+e=3D"col">Assessment score</th></tr></thead><tbody><tr><td>O&#x27;Brien &lt;t=
+est&gt;</td><td>lee@example.com</td><td>Plumber</td><td>Assessment Completed<=
+/td><td>3</td><td>Listed as assessment completed.</td><td>Check the contact h=
+istory and call if follow-up is due.</td><td>85</td></tr></tbody></table>
+
+--=_discovered_followups--
