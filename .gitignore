@@ -17,3 +17,7 @@ __pycache__/
 
 # macOS system files
 .DS_Store
+
+# Local hiring exports
+exports/*
+!exports/.gitkeep

@@ -1,13 +1,4 @@
-import argparse
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(
-        prog="stuck-candidates",
-        description="Prepare hiring follow-up drafts from a Discovered export.",
-    )
-    parser.parse_args()
-
+from .cli import main
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

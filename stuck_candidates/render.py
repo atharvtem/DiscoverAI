@@ -105,7 +105,11 @@ def source_versions(result):
     return table(["Row", "Candidate", "Email", "Job", "Manager", "Status", "Status date", "Score", "Other fields"], rows)
 
 
-def render_files(report, config, as_of):
+class OutputError(ValueError):
+    """The requested output folder could not be written."""
+
+
+def render_files(report, config, as_of, notices=None):
     files = {}
     names = {match_key(n): n for n in sorted(config["manager_emails"])}
     groups = defaultdict(list)
@@ -157,6 +161,10 @@ def render_files(report, config, as_of):
         parts.append('<aside aria-label="Recipient warning"><strong>Replace example.com recipient addresses before sending.</strong>'
                      '<br>Update these addresses in config.toml and run the digest again: '
                      + escape(", ".join(placeholders)) + "</aside>")
+    if notices is not None:
+        notices.extend(alerts)
+        if placeholders:
+            notices.append("Replace example.com recipient addresses in the settings and run again before sending.")
     for alert in alerts:
         parts.append(f"<p><strong>{escape(alert)}</strong></p>")
     parts.extend(['<section id="managers"><h2>Review and send drafts</h2>', *sections, "</section>",
@@ -175,9 +183,9 @@ def render_files(report, config, as_of):
     return files
 
 
-def write_outputs(report: Report, config: dict, as_of: date, output_root="output") -> Path:
+def write_outputs(report: Report, config: dict, as_of: date, output_root="output", *, notices=None) -> Path:
     """Publish a complete run under the reporting date and return its summary path."""
-    files = render_files(report, config, as_of)
+    files = render_files(report, config, as_of, notices)
     parent = Path(output_root) / as_of.isoformat()
     try:
         parent.mkdir(parents=True, exist_ok=True)
@@ -198,4 +206,4 @@ def write_outputs(report: Report, config: dict, as_of: date, output_root="output
                             raise
                 number += 1
     except OSError as exc:
-        raise ValueError(f'Couldn’t save the drafts in "{parent}". Check the folder and available space.') from exc
+        raise OutputError(f'Couldn’t save the drafts in "{parent}". Check the folder and available space.') from exc
