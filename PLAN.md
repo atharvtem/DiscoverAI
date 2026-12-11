@@ -81,6 +81,7 @@ Every phase lists:
   - Missing required column → a clear error that lists the columns found.
   - Empty file, or a header with no rows → a clean "no candidates found" result, not a crash.
   - Keep each row's original line number for reporting.
+  - Missing Hiring Manager column → continue processing, treat managers as unassigned and report a prominent warning.
 - Tests for each case above, with small fixtures.
 
 **Done when:** all loader tests pass, and loading the sample gives the expected row count.
@@ -113,9 +114,11 @@ Every phase lists:
 **Tasks**
 - `dedupe.py`, keyed on **email + job title** (normalized):
   - Exact duplicate rows → keep one; report "merged N identical rows".
-  - Same key with different data → keep the row with the latest status date and **flag the conflict** with both versions shown, especially when the later row has an *earlier* pipeline stage.
+  - Same key with different data → show both versions and their source lines. If New candidate follows an interview or offer, route the group to manual review even when the dates clearly establish order. Also use manual review when tied or missing dates prevent a reliable choice. Keep these groups out of automatic manager follow-up until resolved.
+  - For other conflicts with a clear latest status date, retain the latest row and flag the conflict. Test the two observed returns to New candidate and verify that neither produces an automatic follow-up.
   - Same person on different jobs → separate applications, not duplicates. Optionally note it as info.
   - Rows with no email → fall back to name + job and flag that the match is weaker.
+  - Track exact duplicate rows separately from additional conflicting source rows. Grouping conflicting records must not imply that they have been resolved.
 - Tests for each case.
 
 **Done when:** tests pass; the Phase Report shows every duplicate group found in the sample and what happened to it.
@@ -143,8 +146,12 @@ Every phase lists:
 
 **Tasks**
 - `report.py`: gather every issue from loading, normalization, dedupe and rules into one structured data-quality report, grouped by type, in plain English, with row numbers.
-- Reconciliation: `rows read = merged duplicates + stuck + not stuck + excluded + needs review`. If it doesn't balance, stop with a clear internal error.
-- Run summary line, for example: `47 rows read · 1 duplicate merged · 18 stuck · 15 fine · 4 closed · 9 need review`.
+- Reconciliation:
+  rows read = exact duplicates removed
+  + additional conflicting source rows
+  + stuck + not stuck + excluded + needs review.
+  Stop with a clear error if reconciliation fails.
+- Example summary: 47 rows read · 1 exact duplicate removed · 2 conflicting source rows grouped · 15 stuck · 16 not stuck · 4 excluded · 9 need review.
 - **Stale export check:** warn if the newest status date is more than the configured number of days before `--as-of`.
 - Tests, including a deliberately broken pipeline that proves the reconciliation check fires.
 
@@ -165,6 +172,9 @@ Every phase lists:
   - `summary.html`: a self-contained page (inline CSS, no external assets) with the run summary line, one section per manager, and the full data-quality report. It must print well.
   - All output goes in `output/<as-of date>/` and doesn't overwrite earlier runs.
 - Tests: snapshot or golden-file tests for one `.eml` and the summary, and HTML escaping of names (for example `O'Brien <test>`).
+- Include a dedicated manual-review section in summary.html
+  with candidate name, job, review reason, source row numbers
+  and suggested next action.
 
 **Done when:** tests pass; the Phase Report includes the text of one generated email and the path of the summary page.
 **Not in this phase:** CLI polish.
@@ -194,6 +204,9 @@ Every phase lists:
 - **A. Fixture generator** `scripts/make_fixtures.py` (seeded, deterministic) creating: shuffled columns, renamed headers, an unknown extra column, blank managers, blank dates, mixed and garbage dates, day-first slash dates, exact and conflicting duplicates, the same person on several jobs, an unknown status, cp1252 and BOM encodings, header-only and zero-byte files, a missing required column, and a **15,000-row** file.
 - **B. Tests** `tests/test_messy_inputs.py`: run the full pipeline on every fixture. It must not crash and must reconcile, and each test asserts the expected warning appears.
 - **C. Performance:** time the 15k-row run and record the result.
+- Include a fixture with the Hiring Manager column entirely
+  absent. Verify that processing succeeds, the warning is
+  displayed and stuck applications are routed to Unassigned.
 
 **Done when:** all fixtures pass; the 15k run time is recorded in the Phase Report.
 

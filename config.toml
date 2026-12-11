@@ -1,0 +1,48 @@
+# Default settings. Replace example addresses before sending drafts.
+day_counting = "calendar" # calendar or business
+default_slash_order = "month-first"
+# Warn about old recorded activity, not the export's generation time.
+stale_export_warning_days = 14
+email_managers_with_no_followups = false
+final_statuses = ["rejected"]
+required_columns = ["candidate_name", "email", "job_title", "status", "status_date"]
+
+[office_manager]
+name = "Office Manager"
+email = "office.manager@example.com"
+
+[manager_emails]
+"Dana Wu" = "dana.wu@example.com"
+"Mike Torres" = "mike.torres@example.com"
+
+[column_aliases]
+candidate_name = ["Candidate Name", "Applicant Name"]
+email = ["Email", "Email Address"]
+job_title = ["Job Title", "Position"]
+hiring_manager = ["Hiring Manager", "Assigned Manager"]
+status = ["Status", "Application Status"]
+status_date = ["Status Date", "Status Change Date"]
+assessment_score = ["Assessment Score"]
+
+# Match after trimming, collapsing spaces and ignoring case.
+[status_mapping]
+"New candidate" = "new_candidate"
+"Send Assessment" = "send_assessment"
+"Assessment Completed" = "assessment_completed"
+"Interview Requested" = "interview_requested"
+"Interview Scheduled" = "interview_scheduled"
+"Offer Sent" = "offer_sent"
+"Rejected" = "rejected"
+
+# First elapsed day eligible for follow-up, inclusive.
+[rules]
+new_candidate = { days = 8, reason = "Still listed as a new candidate.", action = "Review the application and confirm the next step." }
+send_assessment = { days = 8, reason = "Still listed at the assessment sending step.", action = "Check whether the assessment was sent and whether a reminder is appropriate." }
+assessment_completed = { days = 3, reason = "Listed as assessment completed.", action = "Check the contact history and call if follow-up is due." }
+interview_requested = { days = 3, reason = "Still listed as interview requested.", action = "Check the booking and follow up if a time is still needed." }
+interview_scheduled = { days = 8, reason = "Still listed as interview scheduled.", action = "Check the appointment date and update the status if needed." }
+offer_sent = { days = 8, reason = "Still listed as offer sent.", action = "Check the offer record and confirm the next step." }
+
+[duplicate_review]
+# An earlier dated interview or offer followed by New candidate needs review.
+new_candidate_after = ["interview_requested", "interview_scheduled", "offer_sent"]
