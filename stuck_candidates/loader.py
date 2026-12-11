@@ -17,6 +17,7 @@ class RawRecord:
     line: int
     values: dict[str, str]
     extras: dict[str, str]
+    cell_count: int | None = None
 
 
 @dataclass
@@ -83,7 +84,8 @@ def load_csv(path, config):
                 cells = next(reader, None)
                 if cells is None:
                     break
-                if len(cells) > len(headers):
+                cell_count = len(cells)
+                if cell_count > len(headers):
                     raise ExportError(f'Line {line} has more entries than column headings. '
                                       'Check the commas on this line and export again.')
                 if len(cells) < len(headers):
@@ -96,7 +98,7 @@ def load_csv(path, config):
                         extras[heading] = value
                     else:
                         values[field_name] = value
-                result.records.append(RawRecord(line, values, extras))
+                result.records.append(RawRecord(line, values, extras, cell_count))
     except csv.Error as exc:
         raise ExportError(f'Couldn’t read the entry near line {reader.line_num}. '
                           'Check the quotation marks and export the report again.') from exc

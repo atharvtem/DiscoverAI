@@ -115,9 +115,10 @@ Every phase lists:
 - `dedupe.py`, keyed on **email + job title** (normalized):
   - Exact duplicate rows → keep one; report "merged N identical rows".
   - Same key with different data → show both versions and their source lines. If New candidate follows an interview or offer, route the group to manual review even when the dates clearly establish order. Also use manual review when tied or missing dates prevent a reliable choice. Keep these groups out of automatic manager follow-up until resolved.
+  - When distinct versions name different nonblank hiring managers, require manual review before choosing a recipient. Compare names without regard to capitalization or spacing.
   - For other conflicts with a clear latest status date, retain the latest row and flag the conflict. Test the two observed returns to New candidate and verify that neither produces an automatic follow-up.
   - Same person on different jobs → separate applications, not duplicates. Optionally note it as info.
-  - Rows with no email → fall back to name + job and flag that the match is weaker.
+  - Rows with no email → fall back to name + job and flag that the match is weaker. If the group contains multiple distinct versions after counting exact copies, require manual review.
   - Track exact duplicate rows separately from additional conflicting source rows. Grouping conflicting records must not imply that they have been resolved.
 - Tests for each case.
 
