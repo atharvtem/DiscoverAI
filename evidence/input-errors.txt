@@ -1,0 +1,8 @@
+Unwritable output location
+Couldn’t save the drafts in "/var/folders/g0/qb5_h3v54070tthvpq0f_d_r0000gn/T/tmpgffm3076/already-a-file/2026-12-11". Check the folder and available space.
+Exit code: 1
+
+Missing required column
+Couldn’t find required columns: Changed. Columns found: Person, Mailbox, Vacancy, Lead, Step. Check the report you exported.
+Exit code: 1
+

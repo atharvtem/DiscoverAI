@@ -1,0 +1,74 @@
+X-Unsent: 1
+To: mike.torres@example.com
+Subject: Stuck candidates for Mike Torres =?utf-8?b?4oCU?= week of 2026-11-30
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_discovered_followups"
+
+--=_discovered_followups
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Mike Torres, please check the following applications.
+
+Candidate: Kai Brown
+Contact: kai.brown@example.com
+Job: Plumber
+Status: Interview Requested
+Calendar days in status: 19
+Why: Still listed as interview requested.
+Next action: Check the booking and follow up if a time is still needed.
+Assessment score: =E2=80=94
+
+Candidate: Hana Lee
+Contact: hana.lee@example.com
+Job: HVAC Technician
+Status: Send Assessment
+Calendar days in status: 18
+Why: Still listed at the assessment sending step.
+Next action: Check whether the assessment was sent and whether a reminder is =
+appropriate.
+Assessment score: =E2=80=94
+
+Candidate: Rosa Lopez
+Contact: rosa.lopez@example.com
+Job: HVAC Technician
+Status: Assessment Completed
+Calendar days in status: 18
+Why: Listed as assessment completed.
+Next action: Check the contact history and call if follow-up is due.
+Assessment score: =E2=80=94
+
+Candidate: Lena Lee
+Contact: lena.lee@example.com
+Job: Plumber
+Status: Interview Requested
+Calendar days in status: 15
+Why: Still listed as interview requested.
+Next action: Check the booking and follow up if a time is still needed.
+Assessment score: 64
+
+--=_discovered_followups
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Hi Mike Torres, please check the following applications.</p><table><thead>=
+<tr><th scope=3D"col">Candidate</th><th scope=3D"col">Contact</th><th scope=
+=3D"col">Job</th><th scope=3D"col">Status</th><th scope=3D"col">Calendar days=
+ in status</th><th scope=3D"col">Why</th><th scope=3D"col">Next action</th><t=
+h scope=3D"col">Assessment score</th></tr></thead><tbody><tr><td>Kai Brown</t=
+d><td>kai.brown@example.com</td><td>Plumber</td><td>Interview Requested</td><=
+td>19</td><td>Still listed as interview requested.</td><td>Check the booking =
+and follow up if a time is still needed.</td><td>=E2=80=94</td></tr><tr><td>H=
+ana Lee</td><td>hana.lee@example.com</td><td>HVAC Technician</td><td>Send Ass=
+essment</td><td>18</td><td>Still listed at the assessment sending step.</td><=
+td>Check whether the assessment was sent and whether a reminder is appropriat=
+e.</td><td>=E2=80=94</td></tr><tr><td>Rosa Lopez</td><td>rosa.lopez@example.c=
+om</td><td>HVAC Technician</td><td>Assessment Completed</td><td>18</td><td>Li=
+sted as assessment completed.</td><td>Check the contact history and call if f=
+ollow-up is due.</td><td>=E2=80=94</td></tr><tr><td>Lena Lee</td><td>lena.lee=
+@example.com</td><td>Plumber</td><td>Interview Requested</td><td>15</td><td>S=
+till listed as interview requested.</td><td>Check the booking and follow up i=
+f a time is still needed.</td><td>64</td></tr></tbody></table>
+
+--=_discovered_followups--

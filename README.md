@@ -45,7 +45,7 @@ Under `[rules]`, the `assessment_completed` line contains `days = 3`. If your te
 | “Couldn’t read settings” or “Check the settings file” | Open **config.toml** in the tool folder. Check the named setting, quotes and brackets, and confirm the filename still ends in .toml. |
 | “Couldn’t save the drafts” | Check available disk space and move the whole tool folder to a location where you can save files. Run again. |
 
-**What has been tested.** Automated runs on Mac have checked CSV selection, application counts, draft contents and recipients, and the summary file passed to the browser. Windows installation and double-click operation still need a test on a Windows PC. A Mac email app repeatedly opened drafts during a manual check. Opening, editing and sending a draft in your email app, including Outlook, remains unverified.
+**What has been tested.** Automated runs on Mac have checked CSV selection, application counts, draft contents and recipients, and the summary file passed to the browser. In a separate fresh-copy check on Mac, the reviewer changed the recipients, copied the sample, and double-clicked run.command in Finder. The summary opened in the browser. Total onboarding time was not measured. Windows installation and double-click operation still need a test on a Windows PC. A Mac email app repeatedly opened drafts during a manual check. Opening, editing and sending a draft in your email app, including Outlook, remains unverified.
 
 ## For developers
 
