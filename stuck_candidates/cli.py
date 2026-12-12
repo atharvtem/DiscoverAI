@@ -70,6 +70,11 @@ def main(argv=None):
         for notice in notices:
             print(notice)
         for issues in report.issues.values():
+            info = [i for i in issues if i.severity == "info"]
+            if info:
+                print(info[0].message)
+                if len(info) > 1:
+                    print(f"See Export checks for all {len(info)} notices of this kind.")
             warnings = [i for i in issues if i.severity == "warning" and i.line and i.line > 1]
             if warnings:
                 first = warnings[0]

@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 
+from .config import match_key
 from .dedupe import identity
 from .issues import Issue
 from .loader import Export
@@ -86,11 +87,49 @@ def quantity(count, singular, plural):
     return f"{count} {singular if count == 1 else plural}"
 
 
+def export_notices(results):
+    formats = set()
+    jobs_by_email = defaultdict(dict)
+    first_by_email = {}
+    for result in results:
+        for row in result.application.records:
+            if row.email and row.job_title:
+                first_by_email.setdefault(row.email, row)
+                jobs_by_email[row.email].setdefault(match_key(row.job_title), row.job_title)
+            value = row.status_date.value
+            if value is None:
+                continue
+            text = row.source.values["status_date"].strip()
+            if "/" in text:
+                first, second, _ = text.split("/")
+                if int(first) == int(second):
+                    formats.add("slash dates")
+                else:
+                    formats.add("month-first slash dates" if int(first) == value.month else "day-first slash dates")
+            elif "-" in text:
+                formats.add("year-month-day")
+            else:
+                formats.add("day with a written month")
+
+    if any(label.endswith(" slash dates") for label in formats):
+        formats.discard("slash dates")  # Equal day and month do not establish a second order.
+    if len(formats) > 1:
+        yield Issue(None, "mixed_date_formats",
+                    "Status dates are written in several formats: " + ", ".join(sorted(formats)) + ".", "info")
+    for email, jobs in jobs_by_email.items():
+        if len(jobs) > 1:
+            row = first_by_email[email]
+            who = row.candidate_name or email
+            yield Issue(row.source.line, "multiple_jobs",
+                        f"{who} appears under several jobs: {', '.join(sorted(jobs.values()))}. "
+                        "These jobs are treated as separate applications.", "info")
+
+
 def build_report(export: Export, results: list[Result], config: dict, as_of: date) -> Report:
     rows = reconcile(export, results)
     counts = Counter(account.category for account in rows.values())
     ordered = sorted(results, key=lambda r: min(v.source.line for v in r.application.records))
-    issues = list(export.issues)
+    issues = [*export.issues, *export_notices(ordered)]
     newest = None
     for result in ordered:
         issues.extend(result.application.issues)

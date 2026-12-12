@@ -113,3 +113,47 @@ def test_downstream_cannot_edit_source_in_place(field, key):
         build_report(export, results, config, as_of)
         pytest.fail(f"Reconciliation accepted an in-place edit to {field}")
     assert getattr(export.records[0], field) == original
+
+
+def test_reordered_mixed_dates_and_separate_jobs_are_informational(tmp_path, capsys):
+    from stuck_candidates.cli import main
+
+    path = tmp_path / "audit.csv"
+    path.write_text("Status,Status Date,Job Title,Hiring Manager,Email,Candidate Name,Assessment Score\n"
+                    "Assessment Completed,2026-11-25,Plumber,Dana Wu,alex@example.test,Alex Example,\n"
+                    "Assessment Completed,25 Nov 2026,Electrician,Dana Wu,ALEX@example.test,Alex Example,\n")
+    args = pipeline(path)
+    report = build_report(*args)
+    assert report.counts == {"stuck": 2}
+    codes = ("column_order", "mixed_date_formats", "multiple_jobs")
+    notices = [report.issues[code][0] for code in codes]
+    assert all(n.severity == "info" and len(report.issues[n.code]) == 1 for n in notices)
+    assert "Alex Example" in notices[2].message and "separate applications" in notices[2].message
+    assert main([str(path), "--as-of", AS_OF.isoformat(), "--out", str(tmp_path)]) == 0
+    html = next(tmp_path.rglob("summary.html")).read_text()
+    stdout = capsys.readouterr().out
+    assert all(n.message in html and n.message in stdout for n in notices)
+
+
+def test_optional_columns_and_same_names_do_not_create_false_notices(tmp_path):
+    path = tmp_path / "ordinary.csv"
+    path.write_text(HEADER + ",Source\n"
+                    "Alex,a@example.test,Plumber,Rejected,2026-11-25,x\n"
+                    "Alex,b@example.test,Courier,Rejected,2026-11-24,y\n"
+                    "Alex,,Courier,Rejected,bad date,z\n")
+    report = build_report(*pipeline(path))
+    assert {"column_order", "mixed_date_formats", "multiple_jobs"}.isdisjoint(report.issues)
+
+
+@pytest.mark.parametrize(("dates", "mixed"), [
+    (("11/11/2026", "11/15/2026"), False),
+    (("15/11/2026", "11/16/2026"), True),
+])
+def test_slash_date_orders_in_format_notice(tmp_path, dates, mixed):
+    path = tmp_path / "slash.csv"
+    path.write_text(HEADER + "\n" + "".join(
+        f"Lee,{index}@example.test,Plumber,Rejected,{text}\n" for index, text in enumerate(dates)
+    ))
+    report = build_report(*pipeline(path))
+    assert ("mixed_date_formats" in report.issues) == mixed
+    assert report.counts == {"excluded": 2}

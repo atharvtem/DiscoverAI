@@ -77,6 +77,10 @@ def match_columns(headers, config, result):
             result.issues.append(Issue(1, "extra_column", f'Ignored column: "{header}". Its values were kept for reference.', "info"))
         elif header != aliases[field][0]:
             result.issues.append(Issue(1, "column_alias", f'Used "{header}" as the "{aliases[field][0]}" column.', "info"))
+    recognized = [field for field in fields if field is not None]
+    if recognized != [field for field in aliases if field in recognized]:
+        result.issues.append(Issue(1, "column_order",
+                                   "The columns are in a different order. We matched them by their headings.", "info"))
     missing = [aliases[name][0] for name in config["required_columns"] if name not in fields]
     if missing:
         raise ExportError(f'Couldn’t find required columns: {", ".join(sorted(missing))}. '

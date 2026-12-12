@@ -7,5 +7,8 @@ Row 9: Read "11/12/2026" as 2026-11-12. Other dates in this file support month-f
 Row 6: Check the application history. New candidate follows an interview or offer. (2 notices of this kind.)
 Row 3: Status Date is blank. Check the application. (5 notices of this kind.)
 Row 8: Hiring Manager is blank. Follow-ups go to Unassigned. (10 notices of this kind.)
+Status dates are written in several formats: day with a written month, month-first slash dates, year-month-day.
+Lena Lee appears under several jobs: Electrician, HVAC Technician, Plumber. These jobs are treated as separate applications.
+See Export checks for all 5 notices of this kind.
 Review the drafts and applications needing a check here:
-/Users/atharv/projects/DiscoverAI/output/phase12-sample/2026-11-30/run-001/summary.html
+/Users/atharv/projects/DiscoverAI/output/phase12-sample/2026-11-30/run-002/summary.html

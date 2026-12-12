@@ -1,12 +1,16 @@
 Using export: /Users/atharv/projects/DiscoverAI/output/phase12-fixtures/messy.csv
 Hiring follow-ups for 2026-12-14
 8 rows read · 1 exact duplicate removed · 1 conflicting source row grouped · 1 stuck · 1 not stuck · 1 excluded · 3 need review
+The columns are in a different order. We matched them by their headings.
 Row 2: Merged 2 identical rows (lines 2, 3).
+Ignored column: "Channel". Its values were kept for reference.
 Row 2: Read "10/12/2026" as 2026-12-10. Other dates in this file support day-first order. (2 notices of this kind.)
 Row 5: Check the status dates. A date is missing, unreadable, or based on the default date order.
 Row 6: Couldn’t read "bad date" as a date. Check the application.
 Row 9: Status Date is blank. Check the application.
 Row 2: Hiring Manager is blank. Follow-ups go to Unassigned. (2 notices of this kind.)
+Status dates are written in several formats: day with a written month, day-first slash dates, year-month-day.
+Ana Field appears under several jobs: Courier, Depot Clerk. These jobs are treated as separate applications.
 Row 8: Unrecognized status "Paused". Check the application.
 Review the drafts and applications needing a check here:
-/Users/atharv/projects/DiscoverAI/output/phase12-messy/2026-12-14/run-001/summary.html
+/Users/atharv/projects/DiscoverAI/output/phase12-messy/2026-12-14/run-002/summary.html
