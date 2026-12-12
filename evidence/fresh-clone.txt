@@ -1,0 +1,28 @@
+Fresh local clone: af7d53f | Clean Mac ZIP extraction; draft README overlaid for review.
+Host: Darwin arm64 Python 3.13.7 | No project package installation.
+Setup: replaced the three example addresses in the extracted copy; copied the synthetic sample into exports.
+Using export: /private/var/folders/g0/qb5_h3v54070tthvpq0f_d_r0000gn/T/discoverai-phase11-tqqtutky/Hiring Follow-ups/exports/Monday applicants.csv
+Hiring follow-ups for 2026-12-11
+47 rows read · 1 exact duplicate removed · 2 conflicting source rows grouped · 33 stuck · 0 not stuck · 4 excluded · 7 need review
+Row 5: Merged 2 identical rows (lines 5, 47).
+Row 9: Read "11/12/2026" as 2026-11-12. Other dates in this file support month-first order.
+Row 6: Check the application history. New candidate follows an interview or offer. (2 notices of this kind.)
+Row 3: Status Date is blank. Check the application. (5 notices of this kind.)
+Row 8: Hiring Manager is blank. Follow-ups go to Unassigned. (10 notices of this kind.)
+Review the drafts and applications needing a check here:
+/private/var/folders/g0/qb5_h3v54070tthvpq0f_d_r0000gn/T/discoverai-phase11-tqqtutky/Hiring Follow-ups/output/2026-12-11/run-001/summary.html
+Verified summary browser request, three summary sections and three drafts addressed to the edited recipients.
+Elapsed (local clone through output checks): 1.04 seconds.
+Automated filesystem/launcher steps on Mac with Python already present. Browser handoff captured; desktop interaction and sending excluded.
+
+FDE manual verification:
+- Followed the README using a freshly extracted project copy.
+- Updated the three recipient addresses with fictional test addresses.
+- Copied the sample CSV into the exports folder.
+- Double-clicked run.command in Finder.
+- The HTML summary opened almost immediately in the browser.
+- Most of the setup effort involved editing recipient addresses.
+- Total onboarding time was not measured.
+- No emails were sent.
+- Windows and email-client compatibility remain unverified.
+EOF
