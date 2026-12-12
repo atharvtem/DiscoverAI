@@ -21,3 +21,5 @@ __pycache__/
 # Local hiring exports
 exports/*
 !exports/.gitkeep
+
+.DS_Store
