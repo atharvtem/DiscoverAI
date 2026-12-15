@@ -1,0 +1,22 @@
+name: Windows Monday download
+'on': [push, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  monday:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - name: Exercise the downloaded ZIP with run.bat
+        env:
+          DIGEST_ZIP: ${{ runner.temp }}\DiscoverAI.zip
+        run: |
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/archive/$env:GITHUB_SHA.zip"
+          Write-Output $url
+          Invoke-WebRequest -Uri $url -OutFile $env:DIGEST_ZIP
+          python -m pytest -v -s tests/test_download.py
