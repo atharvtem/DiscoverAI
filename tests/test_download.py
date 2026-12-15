@@ -4,7 +4,7 @@ import os
 import shutil
 import subprocess
 from datetime import date
-from email import message_from_bytes
+from email import message_from_bytes, policy
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -44,7 +44,13 @@ def download(tmp_path):
     return root
 
 
-def test_monday_from_download(download, tmp_path):
+@pytest.mark.parametrize("domain", ["example.com", "company.test"])
+def test_monday_from_download(download, tmp_path, domain):
+    if domain != "example.com":
+        settings = download / "config.toml"
+        original = settings.read_text(encoding="utf-8")
+        settings.write_text(original.replace("@example.com", f"@{domain}"), encoding="utf-8")
+
     # Capture the requested URL without starting a desktop browser on a runner.
     capture = tmp_path / "browser-url.txt"
     (tmp_path / "webbrowser.py").write_text(
@@ -84,12 +90,23 @@ def test_monday_from_download(download, tmp_path):
     summary = run / "summary.html"
     assert capture.read_text() == summary.as_uri()
     html = summary.read_text(encoding="utf-8")
-    recipients = []
-    for draft in sorted(run.glob("*.eml")):
-        assert f'href="{draft.name}"' in html
-        message = message_from_bytes(draft.read_bytes())
+    assert ("Replace example.com" in html) == (domain == "example.com")
+    expected = {
+        "Manager-001-Dana-Wu.eml": ("Dana Wu", f"dana.wu@{domain}"),
+        "Manager-002-Mike-Torres.eml": ("Mike Torres", f"mike.torres@{domain}"),
+        "Unassigned.eml": ("Unassigned", f"office.manager@{domain}"),
+    }
+    assert {path.name for path in run.glob("*.eml")} == set(expected)
+    for filename, (manager, recipient) in expected.items():
+        message = message_from_bytes((run / filename).read_bytes(), policy=policy.default)
         assert message["X-Unsent"] == "1"
-        recipients.append(message["To"])
-    assert sorted(recipients) == [
-        "dana.wu@example.com", "mike.torres@example.com", "office.manager@example.com"
-    ]
+        assert message["To"] == recipient
+        assert message["Subject"] == f"Stuck candidates for {manager} — week of {run.parent.name}"
+
+        # The fallback must offer the same list directly below this manager's link.
+        body = message.get_body(("html",)).get_content()
+        table = body[body.index("<table>"):].strip()
+        assert "<td>" in table
+        link = f'<a href="{filename}">Open draft for {manager}</a></p>'
+        assert link in html
+        assert html.split(link, 1)[1].lstrip().startswith(table)
