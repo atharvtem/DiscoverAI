@@ -4,17 +4,25 @@ Start with the [office manager’s sample summary](sample/summary.html). Under *
 
 ## Verified runs
 
-The test, reference, messy and stress runs were refreshed for the Phase 13 notice corrections on an Apple Silicon Mac with Python 3.11.15. The input-error examples and fresh-copy checks are earlier captures. All applicants and recipients in the saved outputs are fictional. The absolute paths in the run logs identify the original test machine. Use the relative links here to open the saved copies.
+The full Mac suite was rerun for feedback revision `0f2a09c`. The reference, messy and stress runs were refreshed for the Phase 13 notice corrections on an Apple Silicon Mac with Python 3.11.15. The input-error examples and fresh-copy checks are earlier captures. All applicants and recipients in the saved outputs are fictional. The absolute paths in the run logs identify the original test machine. Use the relative links here to open the saved copies.
 
 | Evidence | What it shows |
 | --- | --- |
-| [Full verbose test run](pytest.txt) | All 151 tests passed. The file lists each test case, its outcome and the runtime environment. |
+| [Full verbose test run](pytest.txt) | All 153 tests passed on macOS with Python 3.11.15, including both download cases. |
+| [Windows F1 console](windows-f1.txt) · [Job record](windows-f1.json) | The original download check passed on [681ab91](https://github.com/atharvtem/DiscoverAI/actions/runs/49447366987/job/152211899633). |
+| [Windows F2A console](windows-f2a.txt) · [Job record](windows-f2a.json) | Both recipient configurations passed on [0f2a09c](https://github.com/atharvtem/DiscoverAI/actions/runs/49449255903/job/152218307704). Each processed 47 rows and checked three drafts. |
 | [Input error examples](input-errors.txt) | A missing required column and a location where drafts cannot be saved both give a corrective message and exit code 1. |
 | [Reference export run](sample-run.txt) | For November 30, 47 input rows reconcile to 44 applications, one extra exact copy and two additional conflicting rows. There are 21 follow-ups, 12 below threshold, four excluded and seven for manual review. |
 | [Summary](sample/summary.html) and drafts for [Dana Wu](sample/Manager-001-Dana-Wu.eml), [Mike Torres](sample/Manager-002-Mike-Torres.eml) and [Unassigned](sample/Unassigned.eml) | Complete files from that same run. The drafts contain 12, four and five candidate entries respectively. The summary links all three and warns that the addresses are placeholders. |
 | [Messy export run](messy-run.txt) | A fictional depot customer uses different headers, statuses, recipients and a four-day trial reminder. Eight input rows produce one follow-up and three manual-review applications. The log explains reordered columns, mixed date formats and Ana Field’s separate jobs. It also identifies the duplicate, date interpretation, missing manager and unresolved records by source line. |
 | [15,000-row run and timing](stress-run.txt) | One full CLI invocation took 0.51 seconds of wall time on this Mac, from process start through writing drafts and summary. Fixture generation was outside the timed command. Each of the four outcome groups contained 3,750 applications. |
 | [Fresh-copy log and FDE walkthrough](fresh-clone.txt) | An automated Mac run used an existing Python installation. Separately, the FDE extracted a fresh copy, changed the recipients, copied the sample export, double-clicked run.command in Finder and observed the summary open. Total human onboarding time was unmeasured. |
+
+## Reading the Windows results
+
+The JSON files are GitHub Actions job records. The text files contain the corresponding console excerpts from the download URL through the pytest result, with line endings and trailing whitespace normalized. The timestamps are UTC. The runner used December 15, 2026 for the Monday check, so 33 applications were due, compared with 21 on the November 30 reference date. GitHub’s transcripts show replacement characters between counts. The captured text preserves them.
+
+The [workflow](../.github/workflows/windows-download.yml) sets up Python for pytest and downloads the triggering commit’s ZIP. The [download test](../tests/test_download.py) verifies the commit, extracts with Python and runs `run.bat` via `cmd.exe` without arguments under “Monday Hiring Follow Ups”. A stand-in records the summary URL. F2A checks that each linked draft has the expected recipient, subject, unsent header and the same table as the summary. Test times exclude human setup.
 
 ## Where to check the behavior
 
@@ -34,11 +42,11 @@ Use the filenames below as search terms in the [verbose results](pytest.txt). Ea
 
 The [brief](../PROJECT_BRIEF.md) describes the office manager’s weekly task and estimated two-hour burden. Time saved after adoption has not been measured. The [definition of done](../DONE.md) identifies proposed follow-up days, status meanings and open customer questions. The tests prove how the tool applies those choices. The [sample profile](../docs/data_profile.md) documents the fields actually supplied, including the absence of call history, booking details, application IDs and export-generation time. Export coverage remains a customer question.
 
-The stress timing is a single processing measurement. The under-ten-minute first-time setup target still requires a timed human walkthrough. Windows installation and double-click operation, printing on the customer’s equipment, and editing and sending a draft in the customer’s email client remain unverified. The FDE’s earlier Mac email attempt repeatedly opened drafts. The README gives a manual fallback using one manager’s table. No delivery or send test is claimed.
+The stress timing is a single processing measurement. The under-ten-minute first-time setup target still requires a timed human walkthrough. Windows installation, Explorer double-click, browser display on Windows, printing, Outlook opening, editing and sending, and copying a table into an email remain unverified. The FDE’s earlier Mac email attempt repeatedly opened drafts. The README gives a manual fallback using one manager’s table. No delivery or send test is claimed.
 
 ## Reproduce the captures
 
-From the project folder with the development environment active:
+For the Mac captures, start in a Git checkout with the development environment active. The local download tests use a ZIP built from the current commit. The Windows workflow uses the GitHub download.
 
 ```sh
 python -m pytest -v

@@ -1,0 +1,31 @@
+2026-12-15T02:31:12.9507237Z https://github.com/atharvtem/DiscoverAI/archive/681ab9162c467b397e9b6212e16f5e26ab2778a0.zip
+2026-12-15T02:31:14.2586928Z ============================= test session starts =============================
+2026-12-15T02:31:14.2587966Z platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe
+2026-12-15T02:31:14.2588775Z cachedir: .pytest_cache
+2026-12-15T02:31:14.2589278Z rootdir: D:\a\DiscoverAI\DiscoverAI
+2026-12-15T02:31:14.2589751Z configfile: pyproject.toml
+2026-12-15T02:31:14.2762790Z collecting ... collected 1 item
+2026-12-15T02:31:14.2763121Z
+2026-12-15T02:31:16.4872458Z tests/test_download.py::test_monday_from_download DiscoverAI.zip 681ab9162c467b397e9b6212e16f5e26ab2778a0 SHA-256 5b6f5902dba03fe48191699491f9f6d457872f3f49dcf1566c9cc0e43b417b53
+2026-12-15T02:31:16.4873290Z Press any key to continue . . .
+2026-12-15T02:31:16.4874411Z  No CSV export found in "C:\Users\runneradmin\AppData\Local\Temp\pytest-of-runneradmin\pytest-0\test_monday_from_download0\Monday Hiring Follow Ups\DiscoverAI-681ab9162c467b397e9b6212e16f5e26ab2778a0\exports". Save the Discovered export there and run again.
+2026-12-15T02:31:16.4875302Z
+2026-12-15T02:31:16.4875980Z Using export: C:\Users\runneradmin\AppData\Local\Temp\pytest-of-runneradmin\pytest-0\test_monday_from_download0\Monday Hiring Follow Ups\DiscoverAI-681ab9162c467b397e9b6212e16f5e26ab2778a0\exports\Monday applicants.CSV
+2026-12-15T02:31:16.4876864Z Hiring follow-ups for 2026-12-15
+2026-12-15T02:31:16.4877764Z 47 rows read � 1 exact duplicate removed � 2 conflicting source rows grouped � 33 stuck � 0 not stuck � 4 excluded � 7 need review
+2026-12-15T02:31:16.4878545Z The newest recorded status date is 2026-11-30. Check that the export covers the applications you need.
+2026-12-15T02:31:16.4879251Z Replace example.com recipient addresses in the settings and run again before sending.
+2026-12-15T02:31:16.4879722Z Row 5: Merged 2 identical rows (lines 5, 47).
+2026-12-15T02:31:16.4880184Z Row 9: Read "11/12/2026" as 2026-11-12. Other dates in this file support month-first order.
+2026-12-15T02:31:16.4880851Z Row 6: Check the application history. New candidate follows an interview or offer. (2 notices of this kind.)
+2026-12-15T02:31:16.4881804Z Row 3: Status Date is blank. Check the application. (5 notices of this kind.)
+2026-12-15T02:31:16.4882386Z Row 8: Hiring Manager is blank. Follow-ups go to Unassigned. (10 notices of this kind.)
+2026-12-15T02:31:16.4883050Z Status dates are written in several formats: day with a written month, month-first slash dates, year-month-day.
+2026-12-15T02:31:16.4883891Z Lena Lee appears under several jobs: Electrician, HVAC Technician, Plumber. These jobs are treated as separate applications.
+2026-12-15T02:31:16.4886641Z See Export checks for all 5 notices of this kind.
+2026-12-15T02:31:16.4887149Z Review the drafts and applications needing a check here:
+2026-12-15T02:31:16.4888123Z C:\Users\runneradmin\AppData\Local\Temp\pytest-of-runneradmin\pytest-0\test_monday_from_download0\Monday Hiring Follow Ups\DiscoverAI-681ab9162c467b397e9b6212e16f5e26ab2778a0\output\2026-12-15\run-001\summary.html
+2026-12-15T02:31:16.4888988Z
+2026-12-15T02:31:16.5020755Z PASSED
+2026-12-15T02:31:16.5021031Z
+2026-12-15T02:31:16.5021315Z ============================== 1 passed in 2.23s ==============================
