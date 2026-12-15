@@ -1,6 +1,8 @@
 # Evidence for the Monday hiring digest
 
-Start with the [office manager’s sample summary](sample/summary.html). Under **Applications to check**, find Rosa Lopez’s Plumber application. Rows 6 and 48 disagree. The summary keeps both versions available for review. The manager drafts contain only applications eligible for follow-up.
+For the reviewer’s Windows question, start with the [hands-on walkthrough and screenshots](#windows-walkthrough).
+
+For the earlier reference run, open the [office manager’s sample summary](sample/summary.html). Under **Applications to check**, find Rosa Lopez’s Plumber application. Rows 6 and 48 disagree. The summary keeps both versions available for review. The manager drafts contain only applications eligible for follow-up.
 
 ## Verified runs
 
@@ -18,7 +20,25 @@ The full Mac suite was rerun for feedback revision `0f2a09c`. The reference, mes
 | [15,000-row run and timing](stress-run.txt) | One full CLI invocation took 0.51 seconds of wall time on this Mac, from process start through writing drafts and summary. Fixture generation was outside the timed command. Each of the four outcome groups contained 3,750 applications. |
 | [Fresh-copy log and FDE walkthrough](fresh-clone.txt) | An automated Mac run used an existing Python installation. Separately, the FDE extracted a fresh copy, changed the recipients, copied the sample export, double-clicked run.command in Finder and observed the summary open. Total human onboarding time was unmeasured. |
 
-## Reading the Windows results
+## Windows walkthrough
+
+**Screenshot privacy.** Black boxes on all seven screenshots cover personal account details, unrelated inbox content and private folder names. The walkthrough results and fictional test recipients remain visible.
+
+**Atharv’s account.** His first time running this workflow on Windows took approximately nine minutes. He downloaded and extracted the ZIP, configured the tool, placed the CSV in `exports` and double-clicked `run.bat`. The summary opened in the browser. Selecting Dana Wu’s draft link opened the file in the browser too. Opening the generated `.eml` with Outlook brought up Dana’s draft. The elapsed time and sequence of actions come from his report.
+
+| Screenshot | What is visible |
+| --- | --- |
+| [Windows version](windows-manual/windows_version.jpeg) | Windows 11, version 26H2. |
+| [Python version](windows-manual/python_version.jpeg) | Both `python --version` and `py --version` report Python 3.11.5. |
+| [Extracted folder](windows-manual/repo_downloaded.jpeg) | File Explorer shows `DiscoverAI-main`, with `run` listed as a Windows Batch File beside `run.command` and `run.sh`. |
+| [Browser summary](windows-manual/first_run.jpeg) | The December 15, 2026 summary in `run-001` shows 33 follow-ups, seven applications to check, and Dana Wu’s link and list of 17. |
+| [Dana’s Outlook draft](windows-manual/draft_success.jpeg) | The compose window shows Dana’s fictional recipient, dated subject, follow-up table and a Send button. |
+| [Lower part of Dana’s draft](windows-manual/editable_email_test.jpeg) | More candidate rows and the text “Windows verification test” appear below the table. |
+| [Separate Outlook draft](windows-manual/manual_draft.jpeg) | A message addressed to Mike Torres’s test address shows the subject “Windows test 2” and part of a follow-up table. |
+
+The screenshots show the resulting windows. They do not establish the precise download revision, how text or tables were entered, or whether a message was sent. The walkthrough was by the developer. Fresh Python installation and independent use by the office manager following only the README remain open.
+
+## Automated Windows results
 
 The JSON files are GitHub Actions job records. The text files contain the corresponding console excerpts from the download URL through the pytest result, with line endings and trailing whitespace normalized. The timestamps are UTC. The runner used December 15, 2026 for the Monday check, so 33 applications were due, compared with 21 on the November 30 reference date. GitHub’s transcripts show replacement characters between counts. The captured text preserves them.
 
@@ -42,7 +62,7 @@ Use the filenames below as search terms in the [verbose results](pytest.txt). Ea
 
 The [brief](../PROJECT_BRIEF.md) describes the office manager’s weekly task and estimated two-hour burden. Time saved after adoption has not been measured. The [definition of done](../DONE.md) identifies proposed follow-up days, status meanings and open customer questions. The tests prove how the tool applies those choices. The [sample profile](../docs/data_profile.md) documents the fields actually supplied, including the absence of call history, booking details, application IDs and export-generation time. Export coverage remains a customer question.
 
-The stress timing is a single processing measurement. The under-ten-minute first-time setup target still requires a timed human walkthrough. Windows installation, Explorer double-click, browser display on Windows, printing, Outlook opening, editing and sending, and copying a table into an email remain unverified. The FDE’s earlier Mac email attempt repeatedly opened drafts. The README gives a manual fallback using one manager’s table. No delivery or send test is claimed.
+The stress timing is a single processing measurement. The nine-minute Windows estimate applies to one walkthrough. Customer setup time, actual printing, the full copy-and-paste fallback and delivery remain unverified. The earlier Mac email attempt repeatedly opened drafts.
 
 ## Reproduce the captures
 

@@ -17,10 +17,12 @@ Already set up? Go straight to [Every Monday](#every-monday).
 1. Export applicants from Discovered as a **CSV**. Include older open applications that still need attention. The digest can only check the applications in your file.
 2. Put that file directly in the tool’s **exports** folder. The tool picks the most recently modified CSV and displays its name. To avoid mixing up exports, keep only this week’s CSV in that folder.
 3. Double-click **run.bat** on Windows or **run.command** on Mac. The tool counts days through today, shows progress, and asks your browser to open the summary. If the page doesn’t appear, open **output**, then today’s date, then the highest-numbered **run-** folder, and double-click **summary.html**.
-4. Check the summary for recipient warnings. If you see `example.com` or a missing address, correct `config.toml` and run the tool again. Under **Review and send drafts**, select **Open draft for** the manager. Confirm the **To** address is filled in and belongs to that manager. Check the candidate list and next actions before sending. **Unassigned** goes to you so you can identify the right owner.
-5. Open **Applications to check** in the summary. Use its source row numbers and suggested next steps to resolve missing information or conflicting records in Discovered.
+4. Check the summary for recipient warnings. If you see `example.com` or a missing address, correct `config.toml` and run the tool again. Under **Review and send drafts**, select **Open draft for** the manager.
 
-**If the link downloads a file or opens the wrong app**, find the manager’s `.eml` file beside `summary.html` in the same run folder. Right-click it, choose **Open with** and select your email app, such as **Outlook (new)**.
+   **If the draft opens in your browser instead of Outlook**, open File Explorer and go to **output → today’s date → the same run folder as the summary** (for example, `run-001`). Find the manager’s `.eml` file beside `summary.html`. Right-click it and choose **Open with → Outlook**. For Dana Wu, look for `Manager-001-Dana-Wu.eml`. Windows may hide the `.eml` ending. You can also use these steps if the browser downloads the file or opens the wrong app.
+
+   Confirm the **To** address belongs to that manager. Check the candidate list and next actions before sending. **Unassigned** goes to you so you can identify the right owner.
+5. Open **Applications to check** in the summary. Use its source row numbers and suggested next steps to resolve missing information or conflicting records in Discovered.
 
 **If the draft won’t open, keeps opening, can’t be edited or has no Send button**, close any open copies and return to `summary.html`. Find the intended manager under **Review and send drafts**. Select and copy **only that manager’s follow-up table**. Create a new email, enter the manager’s verified address and a subject such as “Hiring follow-ups for Monday,” paste the table, review it, and send. Keep the office-wide summary and manual-review list with you.
 
@@ -47,7 +49,7 @@ Under `[rules]`, the `assessment_completed` line contains `days = 3`. If your te
 | “Couldn’t read settings” or “Check the settings file” | Open **config.toml** in the tool folder. Check the named setting, quotes and brackets, and confirm the filename still ends in .toml. |
 | “Couldn’t save the drafts” | Check available disk space and move the whole tool folder to a location where you can save files. Run again. |
 
-**What has been tested.** An automated Windows check ran `run.bat` from a downloaded copy, selected the newest CSV, checked the summary address and found three linked drafts. On Mac, double-clicking `run.command` in Finder opened the summary. A Mac email app repeatedly opened drafts. First-time Windows setup, double-clicking in File Explorer, opening the summary in a Windows browser and editing or sending drafts in Outlook still need a hands-on check. Setup time hasn’t been measured.
+**What has been tested.** Our first Windows walkthrough took about nine minutes from download to an open Outlook draft. Double-clicking `run.bat` opened the summary. Dana Wu’s link opened the file in the browser, and opening the saved `.eml` with Outlook worked. Sending remains unverified. On Mac, double-clicking `run.command` opened the summary, but one email app repeatedly opened drafts. [Walkthrough and screenshots](evidence/README.md#windows-walkthrough)
 
 ## For developers
 
